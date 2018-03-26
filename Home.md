@@ -12,18 +12,18 @@ Part of the trouble with understanding these things is that “socket” can mea
 ## Creating a Socket
 
 When you click on any browser link the browser does something like the following this:
-      #create an INET, STREAMing socket
-      s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-      #now connect to the web server on port 80
-      # - the normal http port
-      s.connect(("www.github.com", 80))
+      `#create an INET, STREAMing socket`
+      `s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)`
+      `#now connect to the web server on port 80`
+      `# - the normal http port`
+      `s.connect(("www.github.com", 80))`
 When the `connect` completes, the socket s can be used to send in a request for the text of the page. The same socket will read the reply, and then be destroyed. That’s right, destroyed. Client sockets are normally only used for one exchange (or a small set of sequential exchanges).
 
 In the web server it is a bit more complex. First, the web server creates a “server socket”:
-      #create an INET, STREAMing socket
-      serversocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-      #bind the socket to a public host, and a well-known port
-      serversocket.bind((socket.gethostname(), 80))
-      #become a server socket
-      serversocket.listen(5)
+      `#create an INET, STREAMing socket`
+      `serversocket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)`
+      `#bind the socket to a public host, and a well-known port`
+      `serversocket.bind((socket.gethostname(), 80))`
+      `#become a server socket`
+      `serversocket.listen(5)`
 
